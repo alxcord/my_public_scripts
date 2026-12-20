@@ -1,6 +1,6 @@
 # Lista de bloqueio DNS para MikroTik
 
-Arquivo `bloqueio.txt` lido pelo recurso adlist do RouterOS 7 (versao 7.15 ou mais nova). O MikroTik responde como inexistente cada dominio da lista, e o aparelho que consultou nao carrega o anuncio ou a telemetria.
+Arquivo `bloqueio.txt` lido pelo recurso adlist do RouterOS 7 (versao 7.15 ou mais nova). O MikroTik responde 0.0.0.0 (IPv4) e :: (IPv6) para cada dominio da lista, e o aparelho que consultou nao carrega o anuncio ou a telemetria.
 
 ## Formato do arquivo
 
@@ -17,7 +17,7 @@ Arquivo `bloqueio.txt` lido pelo recurso adlist do RouterOS 7 (versao 7.15 ou ma
 /ip dns adlist print
 ```
 
-O campo `name-count` mostra quantos dominios foram carregados.
+O campo `name-count` mostra quantos dominios foram carregados e o `match-count` quantas consultas foram bloqueadas.
 
 ## Atualizacao
 
@@ -29,7 +29,7 @@ O MikroTik confere mudancas na lista a cada 4 horas. Para aplicar na hora:
 
 ## Bloquear um dominio com todos os subdominios
 
-Use uma entrada estatica em vez do adlist:
+Use uma entrada estatica em vez do adlist. Ela responde como nome inexistente:
 
 ```
 /ip dns static add name=exemplo.com type=NXDOMAIN match-subdomain=yes comment="bloqueio"
@@ -49,6 +49,6 @@ Uma entrada FWD envia a consulta para os servidores normais:
 Resolve-DnsName exemplo.com -Server IP_DO_MIKROTIK
 ```
 
-Dominio bloqueado retorna erro de nome inexistente.
+Dominio bloqueado pelo adlist retorna 0.0.0.0 e ::. Dominio bloqueado por entrada estatica NXDOMAIN retorna erro de nome inexistente.
 
 Referencia: https://manual.mikrotik.com/docs/network-management/dns
