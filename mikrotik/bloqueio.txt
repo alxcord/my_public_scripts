@@ -1,0 +1,7 @@
+# Lista de bloqueio DNS para o adlist do MikroTik RouterOS 7
+# Formato: um dominio por linha, em letras minusculas
+# Linhas que comecam com # sao comentarios
+# O adlist nao cobre subdominios: cada subdominio vai numa linha propria
+
+# Teste
+doubleclick.net
