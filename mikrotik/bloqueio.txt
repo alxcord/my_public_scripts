@@ -2,6 +2,44 @@
 # Formato: um dominio por linha, em letras minusculas
 # Linhas que comecam com # sao comentarios
 # O adlist nao cobre subdominios: cada subdominio vai numa linha propria
+# Base: https://github.com/Perflyst/PiHoleBlocklist (AmazonFireTV.txt e SmartTV.txt)
+# Ficaram de fora os dominios que a fonte marca como necessarios para atualizacao, login, loja de apps ou streaming
 
-# Teste
+# Anuncios gerais
 doubleclick.net
+
+# Amazon Fire TV: anuncios
+aax-eu.amazon-adsystem.com
+mads-eu.amazon.com
+mas-sdk.amazon.com
+
+# Amazon Fire TV: telemetria e mensagens
+device-messaging-na.amazon.com
+devicemessaging.us-east-1.amazon.com
+device-metrics-us.amazon.com
+fls-eu.amazon.com
+fls-na.amazon.com
+mobileanalytics.us-east-1.amazonaws.com
+notify.firetv.bugsnag.appstore.a2z.com
+
+# Samsung TV: anuncios
+samsungads.com
+ads.samsungads.com
+samsungadhub.com
+ad.samsungadhub.com
+rd.samsungadhub.com
+
+# Samsung TV: reconhecimento de conteudo (ACR) e logs
+samsungacr.com
+log-1.samsungacr.com
+log-2.samsungacr.com
+log-3.samsungacr.com
+log-ingestion.samsungacr.com
+log-ingestion-eu.samsungacr.com
+prderrordumphsm.samsungcloudsolution.com
+
+# Samsung TV: avisos e promocoes
+notice.samsungcloudsolution.com
+noticecdn.samsungcloudsolution.com
+noticefile.samsungcloudsolution.com
+gamespromotion.samsungcloudsolution.com
